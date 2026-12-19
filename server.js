@@ -9,8 +9,11 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
-// Simple JSON file as database (no heavy setup required)
-const DB_FILE = path.join(__dirname, "history.json");
+// Use /tmp on Vercel because the project directory is read-only
+const DB_FILE = process.env.VERCEL
+  ? path.join("/tmp", "history.json")
+  : path.join(__dirname, "history.json");
+
 if (!fs.existsSync(DB_FILE)) {
   fs.writeFileSync(DB_FILE, JSON.stringify({ logs: [], quizScores: [] }, null, 2));
 }
@@ -80,6 +83,10 @@ app.get("/api/quiz/scores", (req, res) => {
   res.json(db.quizScores);
 });
 
-app.listen(PORT, () => {
-  console.log(`CryptoLab Backend running at http://localhost:${PORT}`);
-});
+if (process.env.NODE_ENV !== "production") {
+  app.listen(PORT, () => {
+    console.log(`CryptoLab Backend running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
