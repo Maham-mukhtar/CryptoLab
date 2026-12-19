@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoLab — Interactive Cryptography & Cipher Analysis Platform</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="dark-theme">
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo-badge">Q</div>
+        <div>
+          <h2>CryptoLab</h2>
+          <span>Cryptographic Posture Suite</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-item active" onclick="switchView('dashboard', this)">🏠 Dashboard Overview</button>
+        <button class="nav-item" onclick="switchView('library', this)">📚 Cipher Library (10)</button>
+        <button class="nav-item" onclick="switchView('workbench', this)">🔐 Encrypt / Decrypt</button>
+        <button class="nav-item" onclick="switchView('attacks', this)">⚔️ Attack Simulator (6)</button>
+        <button class="nav-item" onclick="switchView('learning', this)">📖 Learning & Security</button>
+        <button class="nav-item" onclick="switchView('comparison', this)">📊 Cipher Comparison</button>
+        <button class="nav-item" onclick="switchView('quiz', this)">🧠 Dynamic Quiz Bank</button>
+        <button class="nav-item" onclick="switchView('about', this)">ℹ️ About Project</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="theme-btn" onclick="toggleTheme()">🌓 Toggle Dark / Light</button>
+        <p class="student-tag">Maham Mukhtar<br>Roll No: 25021598-195</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+        <div>
+          <h1 id="pageTitle">Dashboard Overview</h1>
+          <p id="pageSubtitle">Enterprise-Style Classical Cryptography & Cryptanalysis Platform</p>
+        </div>
+        <div class="badge-pill">InfoSec Lab 2026</div>
+      </header>
+
+      <!-- 1. DASHBOARD VIEW -->
+      <section id="view-dashboard" class="view active">
+        <div class="hero-card">
+          <h2>Cryptographic Analysis & Cipher Posture Dashboard</h2>
+          <p>Analyze classical substitution, bitwise key-based, and transposition algorithms with live step-by-step transformations, dynamic key builders, and 6 interactive cryptanalytic attack simulations.</p>
+          <div class="hero-actions">
+            <button class="btn primary" onclick="switchView('workbench', document.querySelectorAll('.nav-item')[2])">Open Cipher Workbench</button>
+            <button class="btn secondary" onclick="switchView('attacks', document.querySelectorAll('.nav-item')[3])">Launch Attack Lab</button>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>10</h3>
+            <p>Active Cipher Modules</p>
+          </div>
+          <div class="stat-card">
+            <h3>6</h3>
+            <p>Cryptanalysis Attacks</p>
+          </div>
+          <div class="stat-card">
+            <h3>15</h3>
+            <p>Randomized Viva Questions</p>
+          </div>
+          <div class="stat-card">
+            <h3 id="recentCipherStat">Caesar</h3>
+            <p>Last Used Module</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Cipher Taxonomy & Attack Surface</h3>
+          <div class="cat-grid">
+            <div class="cat-box">
+              <h4>1. Substitution Ciphers</h4>
+              <p>Caesar / Shift, ROT13, Playfair (5×5), Vigenère, Hill (2×2 Matrix)</p>
+            </div>
+            <div class="cat-box">
+              <h4>2. XOR / Vernam / Key-Based</h4>
+              <p>XOR / Vernam Bitwise Stream, Book Cipher, Running Key Cipher</p>
+            </div>
+            <div class="cat-box">
+              <h4>3. Transposition Ciphers</h4>
+              <p>Rail Fence (Zig-Zag), Columnar Transposition</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CIPHER LIBRARY VIEW -->
+      <section id="view-library" class="view">
+        <div class="filter-bar">
+          <input type="text" id="librarySearch" placeholder="Search cipher by name or mechanism..." oninput="renderLibrary()" />
+          <select id="categoryFilter" onchange="renderLibrary()">
+            <option value="all">All Categories</option>
+            <option value="Substitution">Substitution Ciphers</option>
+            <option value="Key-Based">XOR / Vernam / Book / Running</option>
+            <option value="Transposition">Transposition Ciphers</option>
+          </select>
+        </div>
+        <div id="libraryGrid" class="library-grid"></div>
+      </section>
+
+      <!-- 3. ENCRYPTION / DECRYPTION WORKBENCH -->
+      <section id="view-workbench" class="view">
+        <div class="card">
+          <div class="workbench-top">
+            <div class="form-group">
+              <label for="cipherSelect">Select Cipher Algorithm</label>
+              <select id="cipherSelect" onchange="onCipherChange()">
+                <optgroup label="Category 1: Substitution Ciphers">
+                  <option value="caesar">1. Caesar / Shift Cipher</option>
+                  <option value="rot">2. ROT Cipher (ROT13 / Custom)</option>
+                  <option value="playfair">3. Playfair Cipher (5×5 Matrix)</option>
+                  <option value="vigenere">4. Vigenère Cipher</option>
+                  <option value="hill">5. Hill Cipher (2×2 Matrix)</option>
+                </optgroup>
+                <optgroup label="Category 2: XOR / Vernam / Key-Based">
+                  <option value="xor">6. XOR / Vernam Cipher</option>
+                  <option value="book">7. Book Cipher</option>
+                  <option value="running">8. Running Key Cipher</option>
+                </optgroup>
+                <optgroup label="Category 3: Transposition Ciphers">
+                  <option value="railfence">9. Rail Fence Cipher</option>
+                  <option value="columnar">10. Columnar Transposition</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <!-- Dynamic Key Field Container -->
+            <div class="form-group" id="dynamicKeyContainer"></div>
+          </div>
+
+          <div class="form-group" id="bookSourceGroup" style="display:none;">
+            <label for="bookText">Shared Reference Book Passage</label>
+            <textarea id="bookText" rows="2">The quick brown fox jumps over the lazy dog near the riverbank while cryptography students analyze classical encryption methods.</textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="plainInput">Message Input (Plaintext or Ciphertext)</label>
+            <textarea id="plainInput" rows="3" placeholder="Enter your message here..."></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn primary" onclick="executeCipher('encrypt')">Encrypt</button>
+            <button class="btn secondary" onclick="executeCipher('decrypt')">Decrypt</button>
+            <button class="btn outline" onclick="loadExample()">Load Example</button>
+            <button class="btn ghost" onclick="clearWorkbench()">Clear</button>
+          </div>
+
+          <!-- Beginner Rules & Concept Guide -->
+          <div id="beginnerGuideBox" class="guide-card"></div>
+
+          <!-- Live Matrix / Visual -->
+          <div id="visualBox" class="visual-panel"></div>
+
+          <!-- Output Result -->
+          <div class="output-header">
+            <label>Final Output Result</label>
+            <div>
+              <button class="btn small" onclick="copyOutput()">Copy</button>
+              <button class="btn small" onclick="downloadOutput()">Download .txt</button>
+            </div>
+          </div>
+          <div id="outputResult" class="output-box">Output will appear here...</div>
+
+          <!-- Step-by-Step Conversion Breakdown -->
+          <div id="stepBreakdownBox" class="step-panel"></div>
+        </div>
+
+        <div class="card">
+          <div class="output-header">
+            <h3>Recent Operation History</h3>
+            <button class="btn small ghost" onclick="clearHistory()">Clear History</button>
+          </div>
+          <ul id="historyList" class="history-list"></ul>
+        </div>
+      </section>
+
+      <!-- 4. ATTACK SIMULATOR (ALL 6 ATTACKS) -->
+      <section id="view-attacks" class="view">
+        <div class="card">
+          <h3>Interactive Cryptanalysis & Attack Lab</h3>
+          <p class="muted">Select a classical cipher vulnerability to simulate the attack and understand why it succeeds.</p>
+
+          <div class="workbench-top">
+            <div class="form-group">
+              <label for="attackType">Select Attack Demonstration</label>
+              <select id="attackType" onchange="onAttackTypeChange()">
+                <option value="bruteforce">1. Caesar / ROT — Brute-Force Key Search</option>
+                <option value="frequency">2. Caesar / Vigenère — Frequency & IoC Analysis</option>
+                <option value="hillknown">3. Hill Cipher — Known-Plaintext Matrix Attack</option>
+                <option value="railattack">4. Rail Fence — Possible Rail Arrangements</option>
+                <option value="xorreuse">5. XOR / Vernam — Two-Time Pad Key-Reuse Attack</option>
+                <option value="columnarattack">6. Columnar — Column Permutation Analysis</option>
+              </select>
+            </div>
+
+            <div class="form-group" id="attackPrimaryGroup">
+              <label id="attackInputLabel" for="attackInput">Target Ciphertext</label>
+              <input type="text" id="attackInput" value="KHOOR ZRUOG" />
+            </div>
+          </div>
+
+          <div class="form-group" id="attackSecondaryGroup" style="display:none;">
+            <label id="attackSecondLabel" for="attackSecondInput">Known Plaintext (4 Letters)</label>
+            <input type="text" id="attackSecondInput" value="HELP" />
+          </div>
+
+          <button class="btn primary" onclick="runAttackSimulation()">Run Attack Simulation</button>
+
+          <div id="attackResults" class="attack-output"></div>
+        </div>
+      </section>
+
+      <!-- 5. LEARNING & SECURITY -->
+      <section id="view-learning" class="view">
+        <div class="card">
+          <div class="form-group">
+            <label for="learnSelect">Choose Cipher to Study</label>
+            <select id="learnSelect" onchange="renderLearningDetail()"></select>
+          </div>
+          <div id="learningContent"></div>
+        </div>
+      </section>
+
+      <!-- 6. COMPARISON TABLE -->
+      <section id="view-comparison" class="view">
+        <div class="card">
+          <h3>Classical Ciphers Comparison Matrix</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Cipher</th>
+                  <th>Category</th>
+                  <th>Key Input Type</th>
+                  <th>Unit</th>
+                  <th>Primary Vulnerability</th>
+                </tr>
+              </thead>
+              <tbody id="comparisonBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. DYNAMIC QUIZ & ASSESSMENT -->
+      <section id="view-quiz" class="view">
+        <div class="card">
+          <div class="output-header">
+            <div>
+              <h3>Viva & Cryptography Assessment</h3>
+              <p class="muted">Generates a randomized set of 6 questions from a 15-question bank so every student gets a unique test.</p>
+            </div>
+            <button class="btn outline small" onclick="generateRandomQuiz()">🔄 New Question Set</button>
+          </div>
+          <div id="quizContainer"></div>
+          <button class="btn primary" onclick="gradeQuiz()">Submit Assessment</button>
+          <div id="quizScoreBox"></div>
+        </div>
+      </section>
+
+      <!-- 8. ABOUT PROJECT -->
+      <section id="view-about" class="view">
+        <div class="card">
+          <h3>About CryptoLab</h3>
+          <p><strong>CryptoLab</strong> is an academic Information Security and Cryptanalysis platform designed for live encryption/decryption, step-by-step algorithm tracing, and vulnerability testing.</p>
+          <ul class="bullet-list" style="margin-top:12px;">
+            <li><strong>Developer:</strong> Maham Mukhtar (Roll No: 25021598-195)</li>
+            <li><strong>Architecture:</strong> Modular HTML5, CSS3 (Enterprise Navy/Blue Theme), and Vanilla JavaScript</li>
+            <li><strong>Security Note:</strong> Classical ciphers are vulnerable to modern cryptanalysis and are intended strictly for educational demonstration.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="ciphers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
