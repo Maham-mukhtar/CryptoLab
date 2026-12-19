@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000";
+const API_URL = "https://cryptolab-rho.vercel.app";
 const VIEW_TITLES = {
   dashboard: ["Dashboard Overview", "Enterprise-Style Classical Cryptography & Cryptanalysis Platform"],
   library: ["Cipher Library", "Browse, search, and filter all 10 classical cipher modules"],
